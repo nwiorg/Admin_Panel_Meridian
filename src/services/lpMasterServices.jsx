@@ -12,7 +12,8 @@ const multipartHeaders = {
 };
 
 // POST /api/v1/lp-master/add
-// multipart/form-data: LpTitle, LpUrl, LpDesc, BanquetHallTitle, BanquetHallSubtitle,
+// multipart/form-data: LpTitle, LpUrl, BannerTag, LpDesc, ContentHeading,
+// ContentSubtitle, BanquetHallTitle, BanquetHallSubtitle,
 // Experience, BanquetHallImage (file), BanquetHallDescription, WhyChooseTitle,
 // WhyChooseSubtitle, WhyChooseImage (file), WhyChooseDescription
 export const addLandingPage = async (formData) => {

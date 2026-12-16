@@ -70,13 +70,21 @@ export const ManageLandingPages = () => {
     loadLandingPages();
   }, []);
 
+  const orderedLandingPages = useMemo(
+    () =>
+      allLandingPages
+        .slice()
+        .sort((a, b) => String(a.id).localeCompare(String(b.id), undefined, { numeric: true })),
+    [allLandingPages]
+  );
+
   const filteredLandingPages = useMemo(() => {
-    if (!searchedTerm.trim()) return allLandingPages;
+    if (!searchedTerm.trim()) return orderedLandingPages;
     const term = searchedTerm.trim().toLowerCase();
-    return allLandingPages.filter((item) =>
+    return orderedLandingPages.filter((item) =>
       [item.lpTitle, item.lpUrl].filter(Boolean).some((field) => field.toLowerCase().includes(term))
     );
-  }, [allLandingPages, searchedTerm]);
+  }, [orderedLandingPages, searchedTerm]);
 
   const totalCount = filteredLandingPages.length;
   const totalPages = Math.ceil(totalCount / entriesPerPage) || 1;
@@ -175,6 +183,8 @@ export const ManageLandingPages = () => {
           .action-icon-gallery:hover { background: #ffe8a1; }
           .action-icon-faqs { background: #e6e6fa; color: #6a5acd; }
           .action-icon-faqs:hover { background: #d4d4f7; }
+          .action-icon-content { background: #e0e7ff; color: #4338ca; }
+          .action-icon-content:hover { background: #c7d2fe; }
           .action-icon-testimonials { background: #d4f7dc; color: #1e8449; }
           .action-icon-testimonials:hover { background: #b8f0c6; }
           .action-icon-spaces { background: #dbeafe; color: #1d4ed8; }
@@ -257,6 +267,7 @@ export const ManageLandingPages = () => {
                           "Banners",
                           "Gallery",
                           "FAQs",
+                          "Content",
                           "Testimonials",
                           "Banquet Spaces",
                           "Status",
@@ -266,7 +277,7 @@ export const ManageLandingPages = () => {
                       />
                       <tbody className="manage-page-group-table-values p-3">
                         {paginatedLandingPages.length === 0 ? (
-                          <TableDataStatusError colspan="13" />
+                          <TableDataStatusError colspan="14" />
                         ) : (
                           paginatedLandingPages.map((item, index) => (
                             <tr key={item.id}>
@@ -317,6 +328,17 @@ export const ManageLandingPages = () => {
                                   onClick={() => navigate(`/landing-pages/${item.lpGuid}/faqs`)}
                                 >
                                   <i className="ri-question-line"></i>
+                                </button>
+                              </td>
+
+                              <td className="text-center">
+                                <button
+                                  type="button"
+                                  className="action-icon-btn action-icon-content"
+                                  title="Manage Content"
+                                  onClick={() => navigate(`/landing-pages/${item.lpGuid}/content`)}
+                                >
+                                  <i className="ri-file-text-line"></i>
                                 </button>
                               </td>
 

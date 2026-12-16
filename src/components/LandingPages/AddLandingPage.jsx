@@ -27,7 +27,11 @@ export const AddLandingPage = ({
   const initialFormState = {
     LpTitle: "",
     LpUrl: "",
+    BannerTag: "",
     LpDesc: "",
+    ContentHeading: "",
+    ContentSubtitle: "",
+    ContentDescription: "",
     PageTitle: "",
     MetaKeys: "",
     MetaDesc: "",
@@ -87,7 +91,11 @@ export const AddLandingPage = ({
             setFormData({
               LpTitle: data.lpTitle || "",
               LpUrl: data.lpUrl || "",
+              BannerTag: data.bannerTag || "",
               LpDesc: data.lpDesc || "",
+              ContentHeading: data.contentHeading || "",
+              ContentSubtitle: data.contentSubtitle || "",
+              ContentDescription: data.contentDescription || "",
               PageTitle: data.pageTitle || "",
               MetaKeys: data.metaKeys || "",
               MetaDesc: data.metaDesc || "",
@@ -202,7 +210,11 @@ export const AddLandingPage = ({
     const payload = new FormData();
     payload.append("LpTitle", formData.LpTitle);
     payload.append("LpUrl", formData.LpUrl);
+    payload.append("BannerTag", formData.BannerTag);
     payload.append("LpDesc", formData.LpDesc);
+    payload.append("ContentHeading", formData.ContentHeading);
+    payload.append("ContentSubtitle", formData.ContentSubtitle);
+    payload.append("ContentDescription", formData.ContentDescription);
     payload.append("PageTitle", formData.PageTitle);
     payload.append("MetaKeys", formData.MetaKeys);
     payload.append("MetaDesc", formData.MetaDesc);
@@ -304,7 +316,7 @@ export const AddLandingPage = ({
                 <div className="card-header-wrapper p-1">
                   <h5 className="blogs-heading">Landing Page Details</h5>
                 </div>
-                <div className="blog-name-wrapper mt-3">
+                <div className="row mt-3">
                   <div className="mb-3 col-lg-6">
                     <label className="form-label">
                       Landing Page Title <span className="required-field">*</span>
@@ -334,6 +346,17 @@ export const AddLandingPage = ({
                       disabled
                     />
                     {errors.LpUrl && <div className="invalid-feedback">{errors.LpUrl}</div>}
+                  </div>
+                  <div className="mb-3 col-lg-12">
+                    <label className="form-label">Banner Tag</label>
+                    <input
+                      type="text"
+                      name="BannerTag"
+                      value={formData.BannerTag}
+                      placeholder="Enter Banner Tag"
+                      onChange={handleInputChange}
+                      className="form-control"
+                    />
                   </div>
                 </div>
 

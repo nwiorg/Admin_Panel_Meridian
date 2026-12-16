@@ -37,6 +37,7 @@ import { LandingPageAdd } from "../pages/LandingPageAdd";
 import { LandingPageManage } from "../pages/LandingPageManage";
 import { LandingPagesBanquetSpaceDetails} from "../pages/LandingPagesBanquetSpaceDetails";
 import { LandingPagesFaq} from "../pages/LandingPagesFaq";
+import { LandingPagesContent } from "../pages/LandingPagesContent";
  import { LandingPagesGallery } from "../pages/LandingPagesGallery";
 
  import { LandingPageTestimonials } from "../pages/LandingPageTestimonials";
@@ -147,6 +148,10 @@ const routes = [
     {
       path: ":lpGuid/faqs",
       element: <LandingPagesFaq />,
+    },
+    {
+      path: ":lpGuid/content",
+      element: <LandingPagesContent />,
     },
     {
       path: ":lpGuid/testimonials",
