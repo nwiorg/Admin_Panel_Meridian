@@ -262,9 +262,6 @@ export const AddLandingPage = ({
       if (id) {
         await updateLandingPage(payload);
         toast.success("Landing Page updated successfully!");
-        resetForm();
-       
-         setTimeout(() => navigate("/landing-pages"), 3000);
       } else {
         await addLandingPage(payload);
         toast.success("Landing Page added successfully!");
