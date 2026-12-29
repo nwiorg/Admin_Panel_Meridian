@@ -16,6 +16,7 @@ import { Loading } from "../Common/OtherElements/Loading";
 import { TableDataStatusError } from "../Common/OtherElements/TableDataStatusError";
 import TableHeader from "../Common/TableComponent/TableHeader";
 import { getFullImageUrl } from "../../utils/imageUrl";
+import { LandingPageSectionTabs } from "./LandingPageSectionTabs";
 
 
 
@@ -174,6 +175,8 @@ export const LpEventGallery = () => {
           </div>
         </div>
       </div>
+
+      <LandingPageSectionTabs lpGuid={lpGuid} activeSection="gallery" />
 
       <div className="card mt-xxl-n5 p-3">
         <div className="card-header-wrapper p-1">

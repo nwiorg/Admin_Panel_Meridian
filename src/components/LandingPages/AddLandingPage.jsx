@@ -14,6 +14,7 @@ import { handleErrors } from "../../utils/errorHandler";
 import { Loading } from "../Common/OtherElements/Loading";
 import { usePageLevelAccess } from "../../hooks/usePageLevelAccess";
 import { getFullImageUrl } from "../../utils/imageUrl";
+import { LandingPageSectionTabs } from "./LandingPageSectionTabs";
 
 
 export const AddLandingPage = ({
@@ -55,6 +56,7 @@ export const AddLandingPage = ({
   const [loading, setLoading] = useState(false);
   const [isButtonDisabled, setIsButtonDisabled] = useState(false);
   const [PageLevelAccessurl, setPageLevelAccessurl] = useState();
+  const [lpGuid, setLpGuid] = useState("");
 
   useEffect(() => {
     if (id) {
@@ -85,9 +87,11 @@ export const AddLandingPage = ({
   useEffect(() => {
     const fetchData = async () => {
       if (id) {
+        setLpGuid("");
         try {
           const data = await fetchLandingPageById(id);
           if (data) {
+            setLpGuid(data.lpGuid || "");
             setFormData({
               LpTitle: data.lpTitle || "",
               LpUrl: data.lpUrl || "",
@@ -121,6 +125,7 @@ export const AddLandingPage = ({
           handleErrors(error);
         }
       } else {
+        setLpGuid("");
         setFormData(initialFormState);
       }
     };
@@ -244,12 +249,6 @@ export const AddLandingPage = ({
     return payload;
   };
 
-  // Clears the form back to its empty state after a successful "Add".
-  const resetForm = () => {
-    setFormData(initialFormState);
-    setErrors({});
-  };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -263,9 +262,15 @@ export const AddLandingPage = ({
         await updateLandingPage(payload);
         toast.success("Landing Page updated successfully!");
       } else {
-        await addLandingPage(payload);
+        const response = await addLandingPage(payload);
         toast.success("Landing Page added successfully!");
-        resetForm();
+        if (response?.result?.id) {
+          navigate(`/landing-pages/update/${response.result.id}`);
+        } else {
+          toast.info(
+            "Open the saved landing page from Manage Landing Pages to manage its sections."
+          );
+        }
       }
     } catch (error) {
       handleErrors(error);
@@ -304,6 +309,8 @@ export const AddLandingPage = ({
           </div>
         </div>
       </div>
+
+      <LandingPageSectionTabs lpGuid={lpGuid} pageId={id} />
 
       <div className="card-body p-2">
         <form onSubmit={handleSubmit} method="POST">

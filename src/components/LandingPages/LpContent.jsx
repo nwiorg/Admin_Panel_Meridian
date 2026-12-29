@@ -17,6 +17,7 @@ import { getTinyMceInit } from "../../utils/tinymceConfig";
 import { handleErrors } from "../../utils/errorHandler";
 import { confirmDelete } from "../Common/OtherElements/confirmDeleteClone";
 import { Loading } from "../Common/OtherElements/Loading";
+import { LandingPageSectionTabs } from "./LandingPageSectionTabs";
 
 const initialFormState = { content: "" };
 
@@ -166,6 +167,8 @@ export const LpContent = () => {
           </div>
         </div>
       </div>
+
+      <LandingPageSectionTabs lpGuid={lpGuid} pageId={landingPage?.id} activeSection="content" />
 
       <div className="card mt-xxl-n5 p-3">
         <div className="card-header-wrapper p-1">

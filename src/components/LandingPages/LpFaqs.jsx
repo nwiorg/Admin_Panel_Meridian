@@ -14,6 +14,7 @@ import { confirmDelete } from "../Common/OtherElements/confirmDeleteClone";
 import { Loading } from "../Common/OtherElements/Loading";
 import { TableDataStatusError } from "../Common/OtherElements/TableDataStatusError";
 import TableHeader from "../Common/TableComponent/TableHeader";
+import { LandingPageSectionTabs } from "./LandingPageSectionTabs";
 
 const initialFormState = { question: "", answer: "", displayOrder: "" };
 
@@ -159,6 +160,8 @@ export const LpFaqs = () => {
           </div>
         </div>
       </div>
+
+      <LandingPageSectionTabs lpGuid={lpGuid} activeSection="faqs" />
 
       <div className="card mt-xxl-n5 p-3">
         <div className="card-header-wrapper p-1">
