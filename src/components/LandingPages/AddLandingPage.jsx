@@ -199,7 +199,7 @@ export const AddLandingPage = ({
       valid = false;
     }
     if (!formData.BanquetHallTitle?.trim()) {
-      newErrors.BanquetHallTitle = "Banquet Hall Title is required";
+      newErrors.BanquetHallTitle = "Intro Title is required";
       valid = false;
     }
     if (!formData.WhyChooseTitle?.trim()) {
@@ -388,18 +388,18 @@ export const AddLandingPage = ({
 
               <div className="card mt-3 p-3">
                 <div className="card-header-wrapper p-1">
-                  <h5 className="blogs-heading">Banquet Hall Section</h5>
+                  <h5 className="blogs-heading">Intro Section</h5>
                 </div>
                 <div className="mt-3">
                   <div className="mb-3">
                     <label className="form-label">
-                      Banquet Hall Title <span className="required-field">*</span>
+                      Intro Title <span className="required-field">*</span>
                     </label>
                     <input
                       type="text"
                       name="BanquetHallTitle"
                       value={formData.BanquetHallTitle}
-                      placeholder="Enter Banquet Hall Title"
+                      placeholder="Enter Intro Title"
                       onChange={handleInputChange}
                       className={`form-control ${errors.BanquetHallTitle ? "is-invalid" : ""}`}
                     />

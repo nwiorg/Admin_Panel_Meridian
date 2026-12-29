@@ -4,7 +4,6 @@ import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { Link, useParams } from "react-router-dom";
 import {
-  deleteLpContent,
   fetchLpContentByLpGuid,
   updateLpContent,
 } from "../../services/lpContentServices";
@@ -15,7 +14,6 @@ import {
 } from "../../services/lpMasterServices";
 import { getTinyMceInit } from "../../utils/tinymceConfig";
 import { handleErrors } from "../../utils/errorHandler";
-import { confirmDelete } from "../Common/OtherElements/confirmDeleteClone";
 import { Loading } from "../Common/OtherElements/Loading";
 import { LandingPageSectionTabs } from "./LandingPageSectionTabs";
 
@@ -33,7 +31,6 @@ export const LpContent = () => {
   const [landingPage, setLandingPage] = useState(null);
   const [contentHeading, setContentHeading] = useState("");
   const [contentSubtitle, setContentSubtitle] = useState("");
-  const [contentEntry, setContentEntry] = useState(null);
   const [loading, setLoading] = useState(true);
   const [formData, setFormData] = useState(initialFormState);
   const [isSaving, setIsSaving] = useState(false);
@@ -58,7 +55,6 @@ export const LpContent = () => {
       setLandingPage(pageDetails);
       setContentHeading(pageDetails.contentHeading || "");
       setContentSubtitle(pageDetails.contentSubtitle || "");
-      setContentEntry(entry);
       setFormData({
         content:
           typeof result === "string"
@@ -121,27 +117,12 @@ export const LpContent = () => {
       await updateLandingPage(landingPagePayload);
 
       await updateLpContent({ lpGuid, content });
-      toast.success("Content section saved successfully!");
+      toast.success("Additional Content saved successfully!");
       await loadContent();
     } catch (error) {
       handleErrors(error);
     } finally {
       setIsSaving(false);
-    }
-  };
-
-  const handleDeleteContent = async () => {
-    if (!contentEntry?.id) return;
-    const confirmed = await confirmDelete("Landing Page Content");
-    if (!confirmed) return;
-
-    try {
-      await deleteLpContent(contentEntry.id);
-      setContentEntry(null);
-      setFormData(initialFormState);
-      toast.success("Landing page content deleted successfully!");
-    } catch (error) {
-      handleErrors(error);
     }
   };
 
@@ -232,16 +213,6 @@ export const LpContent = () => {
             >
               Clear Description
             </button>
-            {contentEntry?.id && (
-              <button
-                type="button"
-                className="btn btn-danger ms-1"
-                disabled={isSaving}
-                onClick={handleDeleteContent}
-              >
-                Delete Content
-              </button>
-            )}
           </form>
         )}
       </div>
