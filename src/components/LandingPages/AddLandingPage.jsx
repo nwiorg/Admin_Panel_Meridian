@@ -49,6 +49,8 @@ export const AddLandingPage = ({
     WhyChooseSubtitle: "",
     WhyChooseImage: "",
     WhyChooseDescription: "",
+    SpaceSectionTitle: "",
+    SpaceSectionSubtitle: "",
   };
 
   const [formData, setFormData] = useState(initialFormState);
@@ -119,6 +121,8 @@ export const AddLandingPage = ({
               WhyChooseImage: "",
               WhyChooseImagePreview: getFullImageUrl(data.whyChooseImage),
               WhyChooseDescription: data.whyChooseDescription || "",
+              SpaceSectionTitle: data.spaceSectionTitle || "",
+              SpaceSectionSubtitle: data.spaceSectionSubtitle || "",
             });
           }
         } catch (error) {
@@ -233,6 +237,8 @@ export const AddLandingPage = ({
     payload.append("WhyChooseTitle", formData.WhyChooseTitle);
     payload.append("WhyChooseSubtitle", formData.WhyChooseSubtitle);
     payload.append("WhyChooseDescription", formData.WhyChooseDescription);
+    payload.append("SpaceSectionTitle", formData.SpaceSectionTitle);
+    payload.append("SpaceSectionSubtitle", formData.SpaceSectionSubtitle);
 
     if (formData.BanquetHallImage) {
       payload.append("BanquetHallImage", formData.BanquetHallImage);

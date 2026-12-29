@@ -9,6 +9,11 @@ import {
   fetchLpBanquetSpaceDetailsByLpGuid,
   deleteLpBanquetSpaceDetail,
 } from "../../services/lpBanquetSpaceDetailsServices";
+import {
+  fetchAllLandingPages,
+  fetchLandingPageById,
+  updateLandingPage,
+} from "../../services/lpMasterServices";
 import allImages from "../../assets/images-import";
 import { handleErrors } from "../../utils/errorHandler";
 import { confirmDelete } from "../Common/OtherElements/confirmDeleteClone";
@@ -38,6 +43,12 @@ export const LpBanquetSpaceDetails = () => {
   const [errors, setErrors] = useState({});
   const [isSaving, setIsSaving] = useState(false);
   const spaceImageInputRef = useRef(null);
+  const [landingPageRecord, setLandingPageRecord] = useState(null);
+  const [spaceSectionTitle, setSpaceSectionTitle] = useState("");
+  const [spaceSectionSubtitle, setSpaceSectionSubtitle] = useState("");
+  const [headingLoading, setHeadingLoading] = useState(true);
+  const [isSavingHeading, setIsSavingHeading] = useState(false);
+  const [headingErrors, setHeadingErrors] = useState({});
 
   const loadSpaces = async () => {
     setLoading(true);
@@ -51,10 +62,86 @@ export const LpBanquetSpaceDetails = () => {
     }
   };
 
+  const loadSpaceHeading = async () => {
+    setHeadingLoading(true);
+    try {
+      const pages = await fetchAllLandingPages();
+      const summary = (pages || []).find(
+        (item) => item.lpGuid?.toLowerCase() === lpGuid?.toLowerCase()
+      );
+      if (!summary) {
+        throw new Error("Landing page not found");
+      }
+      const record = await fetchLandingPageById(summary.id);
+      setLandingPageRecord(record);
+      setSpaceSectionTitle(record?.spaceSectionTitle || "");
+      setSpaceSectionSubtitle(record?.spaceSectionSubtitle || "");
+    } catch (error) {
+      handleErrors(error);
+    } finally {
+      setHeadingLoading(false);
+    }
+  };
+
   useEffect(() => {
     loadSpaces();
+    loadSpaceHeading();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lpGuid]);
+
+  const handleHeadingSubmit = async (e) => {
+    e.preventDefault();
+    if (!landingPageRecord) return;
+
+    const newErrors = {};
+    if (!spaceSectionTitle.trim()) {
+      newErrors.SpaceSectionTitle = "Space section title is required";
+    } else if (spaceSectionTitle.length > 250) {
+      newErrors.SpaceSectionTitle = "Space section title must be 250 characters or less";
+    }
+    if (spaceSectionSubtitle.length > 500) {
+      newErrors.SpaceSectionSubtitle = "Space section subtitle must be 500 characters or less";
+    }
+    setHeadingErrors(newErrors);
+    if (Object.keys(newErrors).length) return;
+
+    setIsSavingHeading(true);
+    try {
+      const record = landingPageRecord;
+      const payload = new FormData();
+      payload.append("Id", record.id);
+      payload.append("LpTitle", record.lpTitle || "");
+      payload.append("LpUrl", record.lpUrl || "");
+      payload.append("BannerTag", record.bannerTag || "");
+      payload.append("LpDesc", record.lpDesc || "");
+      payload.append("ContentHeading", record.contentHeading || "");
+      payload.append("ContentSubtitle", record.contentSubtitle || "");
+      payload.append("ContentDescription", record.contentDescription || "");
+      payload.append("PageTitle", record.pageTitle || "");
+      payload.append("MetaKeys", record.metaKeys || "");
+      payload.append("MetaDesc", record.metaDesc || "");
+      payload.append("OgTitle", record.ogTitle || "");
+      payload.append("OgDesc", record.ogDesc || "");
+      payload.append("SchemaMarkup", record.schemaMarkup || "");
+      payload.append("BanquetHallTitle", record.banquetHallTitle || "");
+      payload.append("BanquetHallSubtitle", record.banquetHallSubtitle || "");
+      payload.append("Experience", record.experience || "");
+      payload.append("BanquetHallDescription", record.banquetHallDescription || "");
+      payload.append("WhyChooseTitle", record.whyChooseTitle || "");
+      payload.append("WhyChooseSubtitle", record.whyChooseSubtitle || "");
+      payload.append("WhyChooseDescription", record.whyChooseDescription || "");
+      payload.append("SpaceSectionTitle", spaceSectionTitle);
+      payload.append("SpaceSectionSubtitle", spaceSectionSubtitle);
+
+      await updateLandingPage(payload);
+      toast.success("Space section heading updated successfully!");
+      await loadSpaceHeading();
+    } catch (error) {
+      handleErrors(error);
+    } finally {
+      setIsSavingHeading(false);
+    }
+  };
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -203,6 +290,59 @@ export const LpBanquetSpaceDetails = () => {
       </div>
 
       <LandingPageSectionTabs lpGuid={lpGuid} activeSection="banquet-space-details" />
+
+      <div className="card mt-xxl-n5 p-3 mb-3">
+        <div className="card-header-wrapper p-1">
+          <h5 className="blogs-heading">Space Section Heading</h5>
+        </div>
+        {headingLoading ? (
+          <Loading />
+        ) : (
+          <form onSubmit={handleHeadingSubmit} className="mt-3">
+            <div className="row">
+              <div className="mb-3 col-lg-6">
+                <label className="form-label">
+                  Space Section Title <span className="required-field">*</span>
+                </label>
+                <input
+                  type="text"
+                  value={spaceSectionTitle}
+                  maxLength={250}
+                  placeholder="Enter Space Section Title"
+                  onChange={(e) => {
+                    setSpaceSectionTitle(e.target.value);
+                    setHeadingErrors((prev) => ({ ...prev, SpaceSectionTitle: "" }));
+                  }}
+                  className={`form-control ${headingErrors.SpaceSectionTitle ? "is-invalid" : ""}`}
+                />
+                {headingErrors.SpaceSectionTitle && (
+                  <div className="invalid-feedback">{headingErrors.SpaceSectionTitle}</div>
+                )}
+              </div>
+              <div className="mb-3 col-lg-6">
+                <label className="form-label">Space Section Subtitle</label>
+                <input
+                  type="text"
+                  value={spaceSectionSubtitle}
+                  maxLength={500}
+                  placeholder="Enter Space Section Subtitle"
+                  onChange={(e) => {
+                    setSpaceSectionSubtitle(e.target.value);
+                    setHeadingErrors((prev) => ({ ...prev, SpaceSectionSubtitle: "" }));
+                  }}
+                  className={`form-control ${headingErrors.SpaceSectionSubtitle ? "is-invalid" : ""}`}
+                />
+                {headingErrors.SpaceSectionSubtitle && (
+                  <div className="invalid-feedback">{headingErrors.SpaceSectionSubtitle}</div>
+                )}
+              </div>
+            </div>
+            <button type="submit" className="btn btn-secondary" disabled={isSavingHeading}>
+              {isSavingHeading ? "Saving" : "Save Space Section Heading"}
+            </button>
+          </form>
+        )}
+      </div>
 
       <div className="card mt-xxl-n5 p-3">
         <div className="card-header-wrapper p-1">

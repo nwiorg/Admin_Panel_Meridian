@@ -114,6 +114,14 @@ export const LpContent = () => {
         "WhyChooseDescription",
         landingPage.whyChooseDescription || ""
       );
+      landingPagePayload.append(
+        "SpaceSectionTitle",
+        landingPage.spaceSectionTitle || ""
+      );
+      landingPagePayload.append(
+        "SpaceSectionSubtitle",
+        landingPage.spaceSectionSubtitle || ""
+      );
       await updateLandingPage(landingPagePayload);
 
       await updateLpContent({ lpGuid, content });

@@ -15,7 +15,8 @@ const multipartHeaders = {
 // multipart/form-data: LpTitle, LpUrl, BannerTag, LpDesc, ContentHeading,
 // ContentSubtitle, BanquetHallTitle, BanquetHallSubtitle,
 // Experience, BanquetHallImage (file), BanquetHallDescription, WhyChooseTitle,
-// WhyChooseSubtitle, WhyChooseImage (file), WhyChooseDescription
+// WhyChooseSubtitle, WhyChooseImage (file), WhyChooseDescription,
+// SpaceSectionTitle, SpaceSectionSubtitle
 export const addLandingPage = async (formData) => {
   const response = await axiosInstance.post('lp-master/add', formData, {
     headers: multipartHeaders,
