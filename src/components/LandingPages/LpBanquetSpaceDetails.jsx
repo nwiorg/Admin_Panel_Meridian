@@ -94,9 +94,7 @@ export const LpBanquetSpaceDetails = () => {
     if (!landingPageRecord) return;
 
     const newErrors = {};
-    if (!spaceSectionTitle.trim()) {
-      newErrors.SpaceSectionTitle = "Space section title is required";
-    } else if (spaceSectionTitle.length > 250) {
+    if (spaceSectionTitle.length > 250) {
       newErrors.SpaceSectionTitle = "Space section title must be 250 characters or less";
     }
     if (spaceSectionSubtitle.length > 500) {
@@ -302,7 +300,7 @@ export const LpBanquetSpaceDetails = () => {
             <div className="row">
               <div className="mb-3 col-lg-6">
                 <label className="form-label">
-                  Space Section Title <span className="required-field">*</span>
+                  Space Section Title
                 </label>
                 <input
                   type="text"
