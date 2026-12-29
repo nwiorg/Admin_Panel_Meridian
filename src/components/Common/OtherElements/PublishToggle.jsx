@@ -19,6 +19,7 @@ const PublishToggle = ({
   onStatusChange,
   publishFn,
   entityLabel = "item",
+  showLabel = true,
 }) => {
   const [isPublished, setIsPublished] = useState(
     typeof initialStatus === "boolean"
@@ -89,13 +90,15 @@ const PublishToggle = ({
           <span className="publish-toggle-thumb" />
         </span>
       </label>
-      <span
-        className={`publish-toggle-label ${
-          isPublished ? "text-success" : "text-danger"
-        }`}
-      >
-        {isPublished ? "Published" : "Unpublished"}
-      </span>
+      {showLabel && (
+        <span
+          className={`publish-toggle-label ${
+            isPublished ? "text-success" : "text-danger"
+          }`}
+        >
+          {isPublished ? "Published" : "Unpublished"}
+        </span>
+      )}
     </div>
   );
 };

@@ -14,7 +14,7 @@ import { handleErrors } from "../../utils/errorHandler";
 import { Pagination } from "../Common/TableComponent/Pagination";
 import { usePageLevelAccess } from "../../hooks/usePageLevelAccess";
 import PublishToggle from "../Common/OtherElements/PublishToggle";
-import { getStatusLabel, getStatusBadgeVariant, StatusType } from "../../utils/statusType";
+import { StatusType } from "../../utils/statusType";
 
 // A landing page counts as published if the API's `isPublished` boolean
 // says so. Falls back to the numeric StatusType enum (Active or Published)
@@ -129,10 +129,6 @@ export const ManageLandingPages = () => {
     }
   };
 
-  // PublishToggle already calls publishUnpublishLandingPage itself; this
-  // syncs the local table state once the API call succeeds, updating both
-  // the toggle state and the Status badge so they don't fall out of sync
-  // until refetch.
   const handlePublishChange = (id, newIsPublished) => {
     setAllLandingPages((prev) =>
       prev.map((item) =>
@@ -140,7 +136,6 @@ export const ManageLandingPages = () => {
           ? {
               ...item,
               isPublished: newIsPublished,
-              status: newIsPublished ? StatusType.Published : StatusType.Draft,
             }
           : item
       )
@@ -200,7 +195,9 @@ export const ManageLandingPages = () => {
           <div className="col-xxl-12">
             <div className="card mt-xxl-n5">
               <div className="card-header d-flex justify-content-between align-items-center">
-                <h5 className="mb-sm-2 mt-sm-2">Manage Landing Pages</h5>
+                <h5 className="landing-page-list-title mb-sm-2 mt-sm-2">
+                  Manage Landing Pages
+                </h5>
                 {pageAccessDetails.addAccess && (
                   <button
                     className="btn btn-secondary"
@@ -261,29 +258,25 @@ export const ManageLandingPages = () => {
                         columns={[
                           "#",
                           "LP Title",
-                          "LP URL",
                           "View",
-                          "Banquet Hall Title",
                           "Banners",
+                          "Spaces Section",
                           "Gallery",
-                          "FAQs",
-                          "Content",
+                          "Additional Content",
                           "Testimonials",
-                          "Banquet Spaces",
-                          "Status",
-                          "Published?",
+                          "FAQs",
+                          "Published",
                           "Action",
                         ]}
                       />
                       <tbody className="manage-page-group-table-values p-3">
                         {paginatedLandingPages.length === 0 ? (
-                          <TableDataStatusError colspan="14" />
+                          <TableDataStatusError colspan="11" />
                         ) : (
                           paginatedLandingPages.map((item, index) => (
                             <tr key={item.id}>
                               <td>{(currentPage - 1) * entriesPerPage + index + 1}</td>
                               <td>{item.lpTitle}</td>
-                              <td>{item.lpUrl}</td>
 
                               <td className="text-center">
                                 
@@ -296,8 +289,6 @@ export const ManageLandingPages = () => {
                                   <i className="ri-external-link-line"></i>
                                 </a>
                               </td>
-
-                              <td>{item.banquetHallTitle}</td>
 
                               <td className="text-center">
                                 <button
@@ -312,6 +303,19 @@ export const ManageLandingPages = () => {
                               <td className="text-center">
                                 <button
                                   type="button"
+                                  className="action-icon-btn action-icon-spaces"
+                                  title="Manage Spaces Section"
+                                  onClick={() =>
+                                    navigate(`/landing-pages/${item.lpGuid}/banquet-space-details`)
+                                  }
+                                >
+                                  <i className="ri-layout-grid-line"></i>
+                                </button>
+                              </td>
+
+                              <td className="text-center">
+                                <button
+                                  type="button"
                                   className="action-icon-btn action-icon-gallery"
                                   title="Manage Gallery"
                                   onClick={() => navigate(`/landing-pages/${item.lpGuid}/gallery`)}
@@ -323,19 +327,8 @@ export const ManageLandingPages = () => {
                               <td className="text-center">
                                 <button
                                   type="button"
-                                  className="action-icon-btn action-icon-faqs"
-                                  title="Manage FAQs"
-                                  onClick={() => navigate(`/landing-pages/${item.lpGuid}/faqs`)}
-                                >
-                                  <i className="ri-question-line"></i>
-                                </button>
-                              </td>
-
-                              <td className="text-center">
-                                <button
-                                  type="button"
                                   className="action-icon-btn action-icon-content"
-                                  title="Manage Content"
+                                  title="Manage Additional Content"
                                   onClick={() => navigate(`/landing-pages/${item.lpGuid}/content`)}
                                 >
                                   <i className="ri-file-text-line"></i>
@@ -358,25 +351,12 @@ export const ManageLandingPages = () => {
                               <td className="text-center">
                                 <button
                                   type="button"
-                                  className="action-icon-btn action-icon-spaces"
-                                  title="Manage Banquet Spaces"
-                                  onClick={() =>
-                                    navigate(`/landing-pages/${item.lpGuid}/banquet-space-details`)
-                                  }
+                                  className="action-icon-btn action-icon-faqs"
+                                  title="Manage FAQs"
+                                  onClick={() => navigate(`/landing-pages/${item.lpGuid}/faqs`)}
                                 >
-                                  <i className="ri-layout-grid-line"></i>
+                                  <i className="ri-question-line"></i>
                                 </button>
-                              </td>
-
-                              <td>
-                                <span
-                                  style={{ fontSize: "12px" }}
-                                  className={`badge badge-soft-${getStatusBadgeVariant(
-                                    item.status
-                                  )} badge-border`}
-                                >
-                                  {getStatusLabel(item.status)}
-                                </span>
                               </td>
 
                               <td>
@@ -388,6 +368,7 @@ export const ManageLandingPages = () => {
                                   }
                                   publishFn={publishUnpublishLandingPage}
                                   entityLabel="Landing Page"
+                                  showLabel={false}
                                 />
                               </td>
 

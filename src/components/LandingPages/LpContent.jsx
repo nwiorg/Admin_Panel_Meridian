@@ -150,7 +150,7 @@ export const LpContent = () => {
       <div className="row">
         <div className="col-12">
           <div className="page-title-box d-sm-flex align-items-center justify-content-between">
-            <h4 className="mb-sm-0">Manage Landing Page Content</h4>
+            <h4 className="mb-sm-0">Manage Additional Content</h4>
             <div className="page-title-right">
               <ol className="breadcrumb m-0">
                 <li className="breadcrumb-item">
@@ -161,7 +161,7 @@ export const LpContent = () => {
                 <li className="breadcrumb-item">
                   <Link to="/landing-pages">Manage Landing Pages</Link>
                 </li>
-                <li className="breadcrumb-item">Content</li>
+                <li className="breadcrumb-item">Additional Content</li>
               </ol>
             </div>
           </div>
@@ -172,7 +172,11 @@ export const LpContent = () => {
 
       <div className="card mt-xxl-n5 p-3">
         <div className="card-header-wrapper p-1">
-          <h5 className="blogs-heading">Content Section</h5>
+          <h5 className="blogs-heading">Additional Content</h5>
+        </div>
+        <div className="lp-section-order-note" role="note">
+          <i className="ri-sticky-note-line" aria-hidden="true" />
+          <span>This section appears before the FAQs section on the landing page.</span>
         </div>
         {loading ? (
           <Loading />
@@ -218,7 +222,7 @@ export const LpContent = () => {
               />
             </div>
             <button type="submit" className="btn btn-secondary" disabled={isSaving}>
-              {isSaving ? "Saving" : "Save Content Section"}
+              {isSaving ? "Saving" : "Save Additional Content"}
             </button>
             <button
               type="button"

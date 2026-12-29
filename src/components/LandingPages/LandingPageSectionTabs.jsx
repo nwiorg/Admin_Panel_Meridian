@@ -1,15 +1,15 @@
 import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { fetchAllLandingPages } from "../../services/lpMasterServices";
 import { handleErrors } from "../../utils/errorHandler";
 
 const sections = [
   { label: "Banners", path: "banners", icon: "ri-image-2-line" },
+  { label: "Spaces Section", path: "banquet-space-details", icon: "ri-layout-grid-line" },
   { label: "Gallery", path: "gallery", icon: "ri-image-line" },
-  { label: "FAQs", path: "faqs", icon: "ri-question-line" },
-  { label: "Content", path: "content", icon: "ri-file-text-line" },
+  { label: "Additional Content", path: "content", icon: "ri-file-text-line" },
   { label: "Testimonials", path: "testimonials", icon: "ri-chat-quote-line" },
-  { label: "Banquet Spaces", path: "banquet-space-details", icon: "ri-layout-grid-line" },
+  { label: "FAQs", path: "faqs", icon: "ri-question-line" },
 ];
 
 export const LandingPageSectionTabs = ({
@@ -17,7 +17,6 @@ export const LandingPageSectionTabs = ({
   pageId,
   activeSection = "details",
 }) => {
-  const navigate = useNavigate();
   const [resolvedPageId, setResolvedPageId] = useState(pageId || "");
 
   useEffect(() => {
@@ -110,33 +109,6 @@ export const LandingPageSectionTabs = ({
             )
           ))}
         </div>
-        {activeSection === "details" ? (
-          <button
-            type="button"
-            className="btn btn-sm btn-outline-secondary lp-section-tab-back"
-            onClick={() => navigate(-1)}
-            title="Return to the previous page"
-          >
-            <i className="ri-arrow-left-line me-1" aria-hidden="true" />
-            Back
-          </button>
-        ) : landingPageDetailsPath ? (
-          <Link
-            className="btn btn-sm btn-outline-secondary lp-section-tab-back"
-            to={landingPageDetailsPath}
-          >
-            <i className="ri-arrow-left-line me-1" aria-hidden="true" />
-            Back to Landing Page Details
-          </Link>
-        ) : (
-          <span
-            className="btn btn-sm btn-outline-secondary lp-section-tab-back disabled"
-            aria-disabled="true"
-          >
-            <i className="ri-arrow-left-line me-1" aria-hidden="true" />
-            Back to Landing Page Details
-          </span>
-        )}
       </div>
     </nav>
   );

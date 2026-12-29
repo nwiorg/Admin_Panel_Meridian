@@ -184,7 +184,7 @@ export const LpBanquetSpaceDetails = () => {
       <div className="row">
         <div className="col-12">
           <div className="page-title-box d-sm-flex align-items-center justify-content-between">
-            <h4 className="mb-sm-0">Manage Banquet Space Details</h4>
+            <h4 className="mb-sm-0">Manage Spaces Section</h4>
             <div className="page-title-right">
               <ol className="breadcrumb m-0">
                 <li className="breadcrumb-item">
@@ -195,7 +195,7 @@ export const LpBanquetSpaceDetails = () => {
                 <li className="breadcrumb-item">
                   <Link to="/landing-pages">Manage Landing Pages</Link>
                 </li>
-                <li className="breadcrumb-item">Banquet Spaces</li>
+                <li className="breadcrumb-item">Spaces Section</li>
               </ol>
             </div>
           </div>
@@ -209,6 +209,10 @@ export const LpBanquetSpaceDetails = () => {
           <h5 className="blogs-heading">
             {editingId ? "Edit Banquet Space" : "Add Banquet Space"}
           </h5>
+        </div>
+        <div className="lp-section-order-note" role="note">
+          <i className="ri-sticky-note-line" aria-hidden="true" />
+          <span>This section appears above Why Choose Us on the landing page.</span>
         </div>
         <form onSubmit={handleSubmit} className="mt-3">
           <div className="row">

@@ -263,21 +263,6 @@
   background: transparent !important;
   cursor: not-allowed;
 }
-.lp-section-tab-back {
-  margin-left: auto;
-  flex: 0 0 auto;
-  margin-bottom: 0.45rem;
-  color: #725d2d;
-  background: #fbf8ef;
-  border-color: #e6dcc1;
-  font-weight: 600;
-}
-.lp-section-tab-back:hover {
-  color: #4e3e1b;
-  background: #f2ead5;
-  border-color: #d6c392;
-}
-
 [data-layout-mode="dark"] .lp-section-tabs {
   background: #132219;
   border-color: #2b4335;
@@ -300,13 +285,34 @@
   color: #7d8a81;
   background: transparent !important;
 }
-[data-layout-mode="dark"] .lp-section-tab-back {
+
+.card-header h5.landing-page-list-title {
+  color: var(--meridian-navy);
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+
+.lp-section-order-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin-top: 0.65rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #e6dcc1;
+  border-left: 4px solid #c9a24b;
+  border-radius: 0.45rem;
+  color: #5f512d;
+  background: #fbf8ef;
+  font-size: 0.875rem;
+}
+.lp-section-order-note i {
+  color: #b3945a;
+  font-size: 1.05rem;
+  line-height: 1.25rem;
+}
+[data-layout-mode="dark"] .lp-section-order-note {
+  border-color: #51472d;
+  border-left-color: #c9a24b;
   color: #ead79f;
   background: #302b1d;
-  border-color: #51472d;
-}
-[data-layout-mode="dark"] .lp-section-tab-back:hover {
-  color: #fff3cf;
-  background: #403821;
-  border-color: #6b5b36;
 }
